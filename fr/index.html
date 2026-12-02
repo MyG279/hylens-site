@@ -22,10 +22,8 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <link rel="preload" as="image" href="../assets/koi-poster.jpg" fetchpriority="high">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Hylens IA", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "alternateName": ["Hylens", "Hylens IA"], "keywords": "hydratation, sport, alimentation, électrolytes, boissons d’effort, récupération, scan repas, calories", "featureList": ["Suivi de l’hydratation et des électrolytes", "Séances de sport et charge par muscle", "Scan des repas : calories et macros", "Recettes de boissons pour le sport"], "url": "https://www.hylensia.fr/fr/", "image": "https://www.hylensia.fr/assets/og.jpg", "description": "Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Hectorone"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Hylens IA", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "alternateName": ["Hylens", "Hylens IA"], "keywords": "hydratation, sport, alimentation, électrolytes, boissons d’effort, récupération, scan repas, calories", "featureList": ["Suivi de l’hydratation et des électrolytes", "Séances de sport et charge par muscle", "Scan des repas : calories et macros", "Recettes de boissons pour le sport"], "url": "https://www.hylensia.fr/fr/", "image": "https://www.hylensia.fr/assets/og-fr.jpg", "description": "Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Hectorone"}}</script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 /* L'étang de nuit : la vidéo des carpes ouvre la page, puis on plonge dans un fond où les carpes suivent le défilement. Le contenu flotte sur des plaques de verre sombre. */
 :root {
@@ -411,6 +409,8 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 .fan-link:hover { border-color: var(--aqua); transform: translateY(-2px); }
 .fan-link svg { width: 16px; height: 16px; }
 @media (max-width: 820px) { .recipe-row > .fan, .recipe-row > .recipe-copy, .fan-link { grid-column: auto; grid-row: auto; } .fan-link { margin-top: 0; } }
+.priv-note { max-width: 720px; margin: 6px auto 14px; font-size: 12.5px; line-height: 1.55; color: var(--faint); text-align: center; }
+.priv-note a { color: var(--soft); }
 .rc-points { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 0; padding: 0; list-style: none; }
 .rc-points li { display: flex; gap: 14px; align-items: flex-start; }
 .rc-points span.ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(61, 214, 208, .12); border: 1px solid rgba(61, 214, 208, .35); color: var(--aqua); }
@@ -419,6 +419,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 .rc-points small { color: var(--soft); font-size: 16px; line-height: 1.45; }
 @media (max-width: 820px) { .rc-points { text-align: left; } }
 </style>
+<style>video::-webkit-media-controls, video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }</style>
 <meta name="twitter:image" content="https://www.hylensia.fr/assets/og-fr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -487,7 +488,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 <canvas id="pond" aria-hidden="true"></canvas>
 <div class="film" id="film" aria-hidden="true">
   <img src="../assets/koi-poster.jpg" alt="">
-  <video id="filmVideo" muted loop playsinline autoplay preload="auto" poster="../assets/koi-poster.jpg"></video>
+  <video id="filmVideo" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="auto" src="../assets/koi.mp4" poster="../assets/koi-poster.jpg"></video>
 </div>
 <div class="dusk" id="dusk" aria-hidden="true"><video id="duskVideo" muted loop playsinline preload="none" src="../assets/femme.mp4"></video></div>
 
@@ -514,7 +515,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
         <div class="hero-text" id="heroText">
           <span class="pill"><i></i>Bêta Android · gratuite · places limitées</span>
           <h1><span class="h-q">Mieux s’hydrater, mieux performer.</span> <em>Hylens est fait pour vous.</em></h1>
-          <p class="lede">Boissons d’effort, récupération, entraînement et sommeil, au même endroit.</p>
+          <p class="lede">Hylens, l’app d’hydratation avec IA. Prenez en photo votre boisson ou votre assiette : vous voyez aussitôt l’eau, le sodium et le sucre, et ce qu’il vous reste à boire aujourd’hui.</p>
           <div class="cta-row">
             <a class="btn" href="#beta" data-beta>Devenir testeur</a>
             <a class="btn ghost" href="recettes.html">Voir les recettes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -687,6 +688,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
               </form>
             </div>
           </div>
+          <p class="priv-note">En vous inscrivant, vous acceptez qu’Hectorone utilise votre e-mail uniquement pour vous inviter à la bêta et vous prévenir du lancement. Il est conservé jusqu’à 6 mois après le lancement, puis supprimé. Vous pouvez y accéder, demander sa suppression ou vous désinscrire à tout moment en écrivant à contact@hectorone.fr, et saisir la CNIL en cas de litige. <a href="https://api.hectorone.fr/privacy">Politique de confidentialité</a></p>
           <div class="copy-row"><span>Contact</span> <code id="mail">contact@hectorone.fr</code> <button type="button" id="copy">Copier</button> <span class="copied" id="copied" aria-live="polite"></span></div>
         </div>
       </div>
@@ -1130,7 +1132,8 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
   /* ---- Sortie de la vidéo, apparitions, cartes défi ---- */
   var film = $("film"), filmV = $("filmVideo"), dusk = $("dusk"), pondCv = $("pond"), duskV = $("duskVideo"), nuit = $("nuit"), heroT = $("heroText"), bar = $("topbar"), defis = [].slice.call(document.querySelectorAll(".defi"));
   // Mode économie de données : l'image fixe suffit.
-  if (!(navigator.connection && navigator.connection.saveData)) filmV.src = "../assets/koi.mp4";
+  if (navigator.connection && navigator.connection.saveData) { filmV.removeAttribute("src"); filmV.load(); }
+  else { filmV.defaultMuted = true; filmV.muted = true; ["loadedmetadata", "loadeddata"].forEach(function (t) { filmV.addEventListener(t, function () { playFilm(); }); }); document.addEventListener("visibilitychange", function () { if (!document.hidden) playFilm(); }); setTimeout(playFilm, 0); }
   function playFilm() { if (PAUSED || !filmV.paused || scrollY >= innerHeight * 0.82) return; filmV.muted = true; var pl = filmV.play(); if (pl && pl.catch) pl.catch(function () {}); }
   ["pointerdown", "keydown", "touchstart"].forEach(function (t) { addEventListener(t, playFilm, { passive: true }); });
   filmV.addEventListener("canplay", playFilm);

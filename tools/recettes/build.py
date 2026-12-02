@@ -19,13 +19,13 @@ LANGS = {
              title="Hylens IA · Hydration, sport and nutrition app",
              desc="Hylens links hydration, sport and nutrition: water and electrolytes, workouts and recovery, meal scan and drink recipes. Free during the Android beta.",
              h1='<h1><span class="h-q">Hydrate better, train better.</span> <em>Hylens is made for you.</em></h1>',
-             lede="Workout drinks, recovery, training and sleep, all in one place.",
+             lede="Hylens, the AI-powered hydration app. Snap your drink or your plate: you instantly see the water, sodium and sugar, and how much you still need to drink today.",
              nav_hy="Hydration", foot_scan='<a href="#scan">Meal scan</a>'),
   "fr": dict(d=FR, page="fr/index.html", recipes="fr/recettes.html", other_recipes="../recipes.html", prefix="../",
              title="Hylens IA · App hydratation, sport et alimentation",
              desc="Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.",
              h1='<h1><span class="h-q">Mieux s’hydrater, mieux performer.</span> <em>Hylens est fait pour vous.</em></h1>',
-             lede="Boissons d’effort, récupération, entraînement et sommeil, au même endroit.",
+             lede="Hylens, l’app d’hydratation avec IA. Prenez en photo votre boisson ou votre assiette : vous voyez aussitôt l’eau, le sodium et le sucre, et ce qu’il vous reste à boire aujourd’hui.",
              nav_hy="Hydratation", foot_scan='<a href="#scan">Scan repas</a>'),
 }
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -196,6 +196,8 @@ ATOM_CSS = """
 .fan-link:hover { border-color: var(--aqua); transform: translateY(-2px); }
 .fan-link svg { width: 16px; height: 16px; }
 @media (max-width: 820px) { .recipe-row > .fan, .recipe-row > .recipe-copy, .fan-link { grid-column: auto; grid-row: auto; } .fan-link { margin-top: 0; } }
+.priv-note { max-width: 720px; margin: 6px auto 14px; font-size: 12.5px; line-height: 1.55; color: var(--faint); text-align: center; }
+.priv-note a { color: var(--soft); }
 .rc-points { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 0; padding: 0; list-style: none; }
 .rc-points li { display: flex; gap: 14px; align-items: flex-start; }
 .rc-points span.ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(61, 214, 208, .12); border: 1px solid rgba(61, 214, 208, .35); color: var(--aqua); }
@@ -273,6 +275,22 @@ def build_main(lang, L):
     s = rep_once('dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden";',
                  'dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden"; var mt = Math.max(0, rz.top), mb = Math.min(h, rz.bottom), mk = "linear-gradient(180deg, transparent " + mt.toFixed(0) + "px, #000 " + (mt + 140).toFixed(0) + "px, #000 " + (mb - 220).toFixed(0) + "px, transparent " + mb.toFixed(0) + "px)"; dusk.style.webkitMaskImage = mk; dusk.style.maskImage = mk;', s)
     s = rep_once("</head>", ATOM_CSS + "</head>", s)
+    # vidéo des carpes : source dès le HTML pour que la lecture auto démarre tout de suite, sans bouton lecture natif
+    koi = pages.rel(L["page"], "assets/koi.mp4")
+    s = rep_once('<video id="filmVideo" muted loop playsinline autoplay preload="auto"', f'<video id="filmVideo" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="auto" src="{koi}"', s)
+    s = rep_once(f'if (!(navigator.connection && navigator.connection.saveData)) filmV.src = "{koi}";',
+                 'if (navigator.connection && navigator.connection.saveData) { filmV.removeAttribute("src"); filmV.load(); }\n  else { filmV.defaultMuted = true; filmV.muted = true; ["loadedmetadata", "loadeddata"].forEach(function (t) { filmV.addEventListener(t, function () { playFilm(); }); }); document.addEventListener("visibilitychange", function () { if (!document.hidden) playFilm(); }); setTimeout(playFilm, 0); }', s)
+    s = rep_once("</head>", "<style>video::-webkit-media-controls, video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }</style>\n</head>", s)
+    # polices hébergées sur le site (plus d'appel à Google Fonts)
+    fonts = pages.rel(L["page"], "assets/fonts/fonts.css")
+    s = rep_once('<link rel="preconnect" href="https://fonts.googleapis.com">\n', "", s)
+    s = rep_once('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', "", s)
+    s = rep_once('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">', f'<link rel="stylesheet" href="{fonts}">', s)
+    s = s.replace('"image": "https://www.hylensia.fr/assets/og.jpg"', f'"image": "https://www.hylensia.fr/assets/og-{lang}.jpg"')
+    # information RGPD sous l'inscription
+    PRIV = {"fr": ("En vous inscrivant, vous acceptez qu’Hectorone utilise votre e-mail uniquement pour vous inviter à la bêta et vous prévenir du lancement. Il est conservé jusqu’à 6 mois après le lancement, puis supprimé. Vous pouvez y accéder, demander sa suppression ou vous désinscrire à tout moment en écrivant à contact@hectorone.fr, et saisir la CNIL en cas de litige.", "Politique de confidentialité"),
+            "en": ("By signing up, you agree that Hectorone uses your email only to invite you to the beta and tell you about the launch. It is kept until 6 months after launch, then deleted. You can access it, ask for its deletion or unsubscribe at any time by writing to contact@hectorone.fr, and contact the CNIL (French data protection authority) in case of dispute.", "Privacy policy")}[lang]
+    s = rep_once('<div class="copy-row">', f'<p class="priv-note">{e(PRIV[0])} <a href="https://api.hectorone.fr/privacy">{e(PRIV[1])}</a></p>\n          <div class="copy-row">', s)
     # image de partage à jour (titre hydratation / sport / alimentation), une par langue
     s = s.replace('content="https://www.hylensia.fr/assets/og.jpg"', f'content="https://www.hylensia.fr/assets/og-{lang}.jpg"')
     if 'name="twitter:image"' not in s:

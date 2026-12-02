@@ -67,9 +67,7 @@ def head(l, src, alt, title, desc, img=None, jsonld=()):
 <meta name="twitter:image" content="{og_img}">
 <meta name="theme-color" content="#030C18">
 <link rel="icon" type="image/png" href="{rel(src, "assets/logo.png")}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="{rel(src, "assets/fonts/fonts.css")}">
 <link rel="stylesheet" href="{rel(src, "assets/recettes.css")}">{ld}
 <script>document.documentElement.className += " js";</script>
 </head>
