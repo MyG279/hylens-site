@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hylens IA · Perdre du poids, prendre du muscle, mieux manger</title>
-<meta name="description" content="Perdre du poids, prendre du muscle, mieux manger. Scannez vos repas et suivez calories, macros, sport, muscles et sommeil avec Hylens. Gratuit pendant la bêta Android.">
+<title>Hylens IA · App hydratation, sport et alimentation</title>
+<meta name="description" content="Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.">
 <link rel="canonical" href="https://www.hylensia.fr/fr/">
 <link rel="alternate" hreflang="en" href="https://www.hylensia.fr/">
 <link rel="alternate" hreflang="fr" href="https://www.hylensia.fr/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.hylensia.fr/">
-<meta property="og:title" content="Hylens IA · Perdre du poids, prendre du muscle, mieux manger">
-<meta property="og:description" content="Une photo de votre repas, tous vos chiffres. Hylens est fait pour vous.">
+<meta property="og:title" content="Hylens IA · App hydratation, sport et alimentation">
+<meta property="og:description" content="Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.hylensia.fr/fr/">
@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="apple-touch-icon" href="../assets/logo.png">
 <link rel="preload" as="image" href="../assets/koi-poster.jpg" fetchpriority="high">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Hylens IA", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "url": "https://www.hylensia.fr/fr/", "image": "https://www.hylensia.fr/assets/og.jpg", "description": "Perdre du poids, prendre du muscle, mieux manger. Scannez vos repas et suivez calories, macros, sport, muscles et sommeil avec Hylens. Gratuit pendant la bêta Android.", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Hectorone"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Hylens IA", "operatingSystem": "Android", "applicationCategory": "HealthApplication", "alternateName": ["Hylens", "Hylens IA"], "keywords": "hydratation, sport, alimentation, électrolytes, boissons d’effort, récupération, scan repas, calories", "featureList": ["Suivi de l’hydratation et des électrolytes", "Séances de sport et charge par muscle", "Scan des repas : calories et macros", "Recettes de boissons pour le sport"], "url": "https://www.hylensia.fr/fr/", "image": "https://www.hylensia.fr/assets/og.jpg", "description": "Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.", "inLanguage": "fr", "publisher": {"@type": "Organization", "name": "Hectorone"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
@@ -363,7 +363,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
   .cta-row .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 15px; white-space: nowrap; }
   .plate { border-radius: 24px; }
   .side { padding: 20px 18px; }
-  .body-stage { background: var(--mannequin); border-radius: 24px; padding: 16px; }
+  .body-stage { padding: 16px 0; }
   .wear-empty { padding-block: 10px; font-size: 17px; }
   .defi { aspect-ratio: 4 / 3.6; }
   .defi h3 { font-size: 24px; }
@@ -381,6 +381,102 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 }
 </style>
 
+
+<style>
+.atoms { position: absolute; inset: -16%; animation: atomsTurn 46s linear infinite; pointer-events: none; z-index: 2; }
+.atom { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; transform: rotate(var(--a)) translateY(calc(-1 * min(214px, 52vw * .62))) rotate(calc(-1 * var(--a))); }
+.atom-in { display: block; width: 100%; height: 100%; animation: atomsTurn 46s linear infinite reverse; }
+.atom svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 8px rgba(61, 214, 208, .45)); }
+.atom .orb ellipse { fill: none; stroke: rgba(61, 214, 208, .45); stroke-width: 1; }
+.atom .el { fill: #7CD8FF; }
+.atom .nuc { fill: rgba(6, 24, 43, .92); stroke: var(--aqua); stroke-width: 1.6; }
+.atom text { fill: var(--aqua); font: 800 11px var(--display); text-anchor: middle; }
+@keyframes atomsTurn { to { transform: rotate(360deg); } }
+.atoms { opacity: calc(var(--o) * 1); }
+@media (max-width: 820px) { .atoms { inset: -12%; } .atom { width: 54px; height: 54px; margin: -27px 0 0 -27px; transform: rotate(var(--a)) translateY(calc(-1 * min(160px, 40vw))) rotate(calc(-1 * var(--a))); } }
+@media (prefers-reduced-motion: reduce) { .atoms, .atom-in { animation: none; } }
+/* Zone sport : ce que propose Hylens (sous le titre des Défis) */
+.head .sp-text { margin-top: 6px; font-size: 17px; max-width: 52ch; }
+.sp-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sp-list li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(9, 25, 45, .7); border: 1px solid var(--line); font: 600 14px/1 var(--body); }
+.sp-list svg { width: 18px; height: 18px; color: var(--aqua); flex: none; }
+/* Zone recettes : vidéo du scan dans le téléphone du milieu */
+.phone-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone-screen .scan-tag { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(3, 12, 24, .75); color: var(--aqua); font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.phone-screen .scan-tag i { width: 7px; height: 7px; border-radius: 50%; background: #FF5A5A; animation: recBlink 1.2s steps(2) infinite; }
+@keyframes recBlink { 50% { opacity: 0; } }
+.recipe-row > .fan { grid-column: 1; grid-row: 1; }
+.recipe-row > .recipe-copy { grid-column: 2; grid-row: 1 / span 2; }
+.fan-link { grid-column: 1; grid-row: 2; justify-self: center; margin-top: -6px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(61, 214, 208, .45); background: rgba(9, 25, 45, .7); color: var(--aqua); font: 600 15px/1 var(--body); text-decoration: none; transition: border-color .2s, transform .2s; }
+.fan-link:hover { border-color: var(--aqua); transform: translateY(-2px); }
+.fan-link svg { width: 16px; height: 16px; }
+@media (max-width: 820px) { .recipe-row > .fan, .recipe-row > .recipe-copy, .fan-link { grid-column: auto; grid-row: auto; } .fan-link { margin-top: 0; } }
+.rc-points { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 0; padding: 0; list-style: none; }
+.rc-points li { display: flex; gap: 14px; align-items: flex-start; }
+.rc-points span.ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(61, 214, 208, .12); border: 1px solid rgba(61, 214, 208, .35); color: var(--aqua); }
+.rc-points span.ic svg { width: 22px; height: 22px; }
+.rc-points b { display: block; font: 800 19px/1.2 var(--display); margin-bottom: 3px; }
+.rc-points small { color: var(--soft); font-size: 16px; line-height: 1.45; }
+@media (max-width: 820px) { .rc-points { text-align: left; } }
+</style>
+<meta property="og:site_name" content="Hylens IA">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Hylens IA", "alternateName": "Hylens", "url": "https://www.hylensia.fr/", "inLanguage": "fr"}</script>
+
+<style>
+/* Zone Hydratation : une zone à part, entre l'ouverture et la zone sport */
+#eau { position: relative; z-index: 2; min-height: 100vh; display: flex; align-items: center; padding-block: clamp(70px, 9vw, 120px); --o: 0; --ty: 60px; }
+/* pas de fond : les carpes animées restent visibles ; une lueur d'eau suit l'entrée et la sortie */
+#eau::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--o);
+  background: radial-gradient(55% 60% at 72% 50%, rgba(40, 140, 255, .20), transparent 70%), radial-gradient(45% 55% at 20% 40%, rgba(61, 214, 208, .10), transparent 70%); }
+#eau > .wrap { width: 100%; opacity: var(--o); transform: translateY(var(--ty)) scale(calc(.94 + var(--o) * .06)); will-change: opacity, transform; }
+.eau-gap { height: 100vh; }
+.eau-row { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.eau-t h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; margin: 12px 0 14px; }
+.eau-t h2 em { display: block; font-style: normal; color: var(--aqua); }
+.eau-t p { color: var(--soft); font-size: 19px; max-width: 40ch; }
+.eau-t h2, .eau-t p { text-shadow: 0 2px 18px rgba(3, 12, 24, .8); }
+.eau-els { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 28px 0 22px; padding: 0; list-style: none; max-width: 520px; }
+.eau-els li { display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 16px; background: rgba(9, 25, 45, .7); border: 1px solid var(--line); }
+.eau-els b { font: 800 20px/1 var(--display); color: var(--aqua); }
+.eau-els small { font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eau-els i { display: block; align-self: stretch; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.eau-els i::after { content: ""; display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, var(--aqua), #5FC2FF); transition: width 1.2s cubic-bezier(.22, 1, .36, 1) .6s; }
+#eau.on .eau-els i::after { width: var(--w); }
+.eau-els li:nth-child(2) i::after { transition-delay: .75s; } .eau-els li:nth-child(3) i::after { transition-delay: .9s; } .eau-els li:nth-child(4) i::after { transition-delay: 1.05s; }
+.eau-more { display: inline-flex; align-items: center; gap: 6px; font: 600 15px/1 var(--body); text-decoration: none; }
+.eau-more svg { width: 16px; height: 16px; transition: transform .3s; }
+.eau-more:hover svg { transform: translate(2px, -2px); }
+.eau-vis { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 1; }
+.eau-vis::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(circle, rgba(61, 214, 208, .25), transparent 65%); animation: eauGlow 4s ease-in-out infinite alternate; }
+@keyframes eauGlow { to { transform: scale(1.08); opacity: .6; } }
+.eau-vis > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.eau-vis circle { fill: none; stroke-width: 7; }
+.eau-vis .bg { stroke: rgba(61, 214, 208, .14); }
+.eau-vis .fg { stroke: url(#eauGrad); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 2s cubic-bezier(.22, 1, .36, 1) .2s; filter: drop-shadow(0 0 8px rgba(61, 214, 208, .8)); }
+#eau.on .eau-vis .fg { stroke-dasharray: 72 100; }
+.eau-in { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; display: grid; place-content: center; text-align: center; background: rgba(3, 12, 24, .75); box-shadow: inset 0 0 40px rgba(61, 214, 208, .15); }
+.eau-in::before, .eau-in::after { content: ""; position: absolute; left: -50%; right: -50%; top: 100%; height: 200%; border-radius: 42%; transition: top 2s cubic-bezier(.22, 1, .36, 1) .2s; }
+.eau-in::before { background: rgba(61, 214, 208, .28); animation: eauSpin 8s linear infinite; }
+.eau-in::after { background: rgba(40, 140, 255, .22); animation: eauSpin 11s linear infinite reverse; }
+#eau.on .eau-in::before { top: 30%; } #eau.on .eau-in::after { top: 33%; }
+@keyframes eauSpin { to { transform: rotate(360deg); } }
+.eau-in > * { position: relative; z-index: 1; }
+.eau-in small { font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.eau-in b { font: 800 clamp(44px, 5vw, 60px)/1.05 var(--display); color: var(--ink); letter-spacing: -0.03em; }
+.eau-in span { font-size: 14px; color: var(--soft); }
+.eau-in .drop { width: 26px; height: 26px; margin: 0 auto 6px; color: var(--aqua); }
+.eau-t, .eau-vis { transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1); }
+@media (max-width: 820px) {
+  .eau-row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .eau-vis { order: -1; width: min(70vw, 260px); }
+  .eau-t p { margin-inline: auto; font-size: 17px; }
+  .eau-els { margin-inline: auto; gap: 6px; } .eau-els li { padding: 10px 6px; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eau-vis::before, .eau-in::before, .eau-in::after { animation: none; }
+  .eau-vis .fg, .eau-in::before, .eau-in::after, .eau-els i::after, .eau-t, .eau-vis { transition: none; }
+}
+</style>
 </head>
 <body>
 <canvas id="pond" aria-hidden="true"></canvas>
@@ -397,9 +493,9 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
     <div class="wrap">
       <a class="brand" href="#top"><img src="../assets/logo.png" alt="" width="34" height="34" decoding="async">Hylens IA</a>
       <nav class="nav" aria-label="Sections">
-        <a class="link" href="#scan">Scan</a>
+        <a class="link" href="hydratation-sport.html">Hydratation</a>
         <a class="link" href="#muscles">Muscles</a>
-        <a class="link" href="#fonctions">Recettes</a>
+        <a class="link" href="recettes.html">Recettes</a>
         <a class="link" href="#questions">Questions</a>
         <a class="lang" id="lang" href="../" hreflang="en" aria-label="Switch to English">EN</a>
         <a class="btn small" href="#beta" data-beta>Devenir testeur</a>
@@ -412,27 +508,16 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
       <div class="wrap">
         <div class="hero-text" id="heroText">
           <span class="pill"><i></i>Bêta Android · gratuite · places limitées</span>
-          <h1><span class="h-q">Perdre du poids, prendre du muscle, mieux manger ?</span> <em>Hylens est fait pour vous.</em></h1>
-          <p class="lede">Repas, sport, muscles et sommeil, au même endroit.</p>
+          <h1><span class="h-q">Mieux s’hydrater, mieux performer.</span> <em>Hylens est fait pour vous.</em></h1>
+          <p class="lede">Boissons d’effort, récupération, entraînement et sommeil, au même endroit.</p>
           <div class="cta-row">
-            <a class="btn" href="#scan">Voir le scan</a>
-            <a class="btn ghost" href="#beta" data-beta>Devenir testeur</a>
+            <a class="btn" href="#beta" data-beta>Devenir testeur</a>
+            <a class="btn ghost" href="recettes.html">Voir les recettes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="scan">
-      <div class="wrap scan-solo">
-        <div class="scan-film rise"><video id="scanVideo" muted loop playsinline preload="metadata" poster="../assets/scan-poster.jpg" src="../assets/scan.mp4" aria-label="Une femme photographie son assiette, Hylens affiche les calories et les macros"></video></div>
-        <button class="btn try-btn rise" type="button" id="tryOpen">Essayer</button>
-        <div class="scan-sum rise">
-          <span class="eyebrow">Scan repas</span>
-          <h2>Une photo. Tous vos chiffres.</h2>
-          <p>Hylens reconnaît ce qu’il y a dans votre assiette et calcule les calories et les macros en quelques secondes.</p>
-        </div>
-      </div>
-    </section>
 
     <section id="avis" hidden>
       <div class="wrap">
@@ -441,10 +526,28 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
       </div>
     </section>
 
+    <section id="eau">
+      <div class="wrap eau-row">
+        <div class="eau-t">
+          <span class="eyebrow">Hydratation</span>
+          <h2>Votre eau, <em>vos électrolytes.</em></h2>
+          <p>Hylens suit aussi ce que vous buvez et ce que vous perdez en transpirant.</p>
+          <ul class="eau-els" aria-label="Électrolytes suivis"><li><b>Na</b><small>Sodium</small><i style="--w:72%"></i></li><li><b>K</b><small>Potassium</small><i style="--w:58%"></i></li><li><b>Mg</b><small>Magnésium</small><i style="--w:80%"></i></li><li><b>Ca</b><small>Calcium</small><i style="--w:64%"></i></li></ul>
+          <a class="eau-more" href="hydratation-sport.html">En savoir plus <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="eau-vis" aria-hidden="true">
+          <div class="atoms" aria-hidden="true"><span class="atom" style="--a:45deg"><span class="atom-in"><svg viewBox="-32 -32 64 64" role="img" aria-label="Sodium"><g class="orb"><g transform="rotate(0)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="2.20s" begin="-0.0s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="2.60s" begin="-0.7s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(-60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.00s" begin="-1.4s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g></g><circle class="nuc" r="12"/><text dy="4">Na</text></svg></span></span><span class="atom" style="--a:135deg"><span class="atom-in"><svg viewBox="-32 -32 64 64" role="img" aria-label="Potassium"><g class="orb"><g transform="rotate(0)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="2.55s" begin="-0.0s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="2.95s" begin="-0.7s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(-60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.35s" begin="-1.4s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g></g><circle class="nuc" r="12"/><text dy="4">K</text></svg></span></span><span class="atom" style="--a:225deg"><span class="atom-in"><svg viewBox="-32 -32 64 64" role="img" aria-label="Magnésium"><g class="orb"><g transform="rotate(0)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="2.90s" begin="-0.0s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.30s" begin="-0.7s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(-60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.70s" begin="-1.4s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g></g><circle class="nuc" r="12"/><text dy="4">Mg</text></svg></span></span><span class="atom" style="--a:315deg"><span class="atom-in"><svg viewBox="-32 -32 64 64" role="img" aria-label="Calcium"><g class="orb"><g transform="rotate(0)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.25s" begin="-0.0s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="3.65s" begin="-0.7s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g><g transform="rotate(-60)"><ellipse rx="26" ry="9"/><circle class="el" r="2.4"><animateMotion dur="4.05s" begin="-1.4s" repeatCount="indefinite" path="M26 0 A26 9 0 1 1 -26 0 A26 9 0 1 1 26 0"/></circle></g></g><circle class="nuc" r="12"/><text dy="4">Ca</text></svg></span></span></div>
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="eauGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DD6D0"/><stop offset="1" stop-color="#5FC2FF"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="55"/><circle class="fg" cx="60" cy="60" r="55" pathLength="100"/></svg>
+          <div class="eau-in"><svg class="drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>Aujourd’hui</small><b>1,8 L</b><span>sur 2,5 L</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="eau-gap" id="eauGap" aria-hidden="true"></div>
+
     <div id="nuit">
     <section id="defis">
       <div class="nuit-wrap">
-        <div class="head rise"><span class="eyebrow">Défis</span><h2>Des exercices pour perdre du poids.</h2><p>Et pour se renforcer, à la maison, à votre rythme.</p></div>
+        <div class="head rise"><span class="eyebrow">Défis</span><h2>Des exercices pour perdre du poids.</h2><p>Et pour se renforcer, à la maison, à votre rythme.</p><p class="sp-text">Hylens vous propose des séances à faire chez vous, suit le travail de chaque muscle et calcule votre récupération.</p><ul class="sp-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor"/></svg>Séances guidées</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Charge par muscle</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Récupération : sommeil, cœur, eau</li></ul></div>
         <div class="defis">
           <article class="defi rise"><img loading="lazy" src="../assets/defi-burn.jpg" alt=""><span class="fx" data-fx="fire"><i class="aura"></i><i class="flames"></i><i class="edge"></i></span><div><h3>Brûle beaucoup de graisse</h3><p>Des circuits pour augmenter la dépense.</p></div></article>
           <article class="defi rise"><img loading="lazy" src="../assets/defi-abs.jpg" alt=""><span class="fx" data-fx="shine"><i class="sweep"></i></span><div><h3>Abdos en acier</h3><p>Le muscle du ventre, semaine après semaine.</p></div></article>
@@ -493,13 +596,13 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
       <div class="wrap recipe-row">
         <div class="fan rise">
           <div class="phone"><div class="phone-screen"><img loading="lazy" src="../assets/f/pancakes.jpg" alt="Pancakes aux myrtilles"><div><small>Petit-déjeuner</small><b>Pancakes</b></div></div></div>
-          <div class="phone"><div class="phone-screen"><img loading="lazy" src="../assets/f/poke.jpg" alt="Poke bowl au saumon"><div><small>Déjeuner</small><b>Poke bowl</b></div></div></div>
+          <div class="phone"><div class="phone-screen"><video id="scanVideo" muted loop playsinline preload="metadata" poster="../assets/scan-poster.jpg" src="../assets/scan.mp4" aria-label="Une femme photographie son assiette, Hylens affiche les calories et les macros"></video><span class="scan-tag"><i></i>Scan repas</span></div></div>
           <div class="phone"><div class="phone-screen"><img loading="lazy" src="../assets/f/curry.jpg" alt="Curry de poulet et riz"><div><small>Dîner</small><b>Curry de poulet</b></div></div></div>
         </div>
+        <a class="fan-link" href="recettes.html">Voir les recettes de boissons <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="recipe-copy rise">
-          <span class="eyebrow">Recettes</span>
-          <h2>Des recettes pour vous</h2>
-          <p>Un large catalogue de plats et de boissons, avec leurs valeurs, pour chaque moment de la journée.</p>
+          <span class="eyebrow">Recettes &amp; scan repas</span>
+          <ul class="rc-points"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 21V5M8 7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><b>Des recettes pour vous</b><small>Plats et boissons, avec leurs valeurs, pour chaque moment de la journée.</small></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><b>Scannez votre repas</b><small>Une photo de l’assiette : Hylens calcule les calories et les macros.</small></div></li></ul>
         </div>
       </div>
     </section>
@@ -589,14 +692,15 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
     <div class="wrap">
       <div class="cols">
         <div><a class="brand" href="#top"><img src="../assets/logo.png" alt="">Hylens IA</a><p style="margin-top: 12px; max-width: 40ch;">Repas, eau, sport et sommeil. Informations nutritionnelles générales, pas un avis médical.</p></div>
-        <div><h4>Application</h4><ul><li><a href="#scan">Scan repas</a></li><li><a href="#muscles">Muscles</a></li><li><a href="#questions">Questions</a></li><li><a href="#beta">Rejoindre la bêta</a></li></ul></div>
+        <div><h4>Application</h4><ul><li><a href="hydratation-sport.html">Hydratation</a></li><li><a href="#muscles">Muscles</a></li><li><a href="#questions">Questions</a></li><li><a href="#beta">Rejoindre la bêta</a></li></ul></div>
         <div><h4>Informations</h4><ul><li><a href="https://api.hectorone.fr/privacy">Politique de confidentialité</a></li><li><a href="#mentions">Mentions légales</a></li><li>contact@hectorone.fr</li></ul></div>
       </div>
       <div class="legal">
         <details id="mentions"><summary>Mentions légales</summary><div>
           <p>Éditeur du site et directeur de la publication : Hectorone, contact@hectorone.fr.</p>
           <p>Hébergeur : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, +1 877 448 4820.</p>
-          <p>Valeurs nutritionnelles : table Ciqual (Anses) et USDA FoodData Central. Photos : Pexels.</p>
+          <p>Valeurs nutritionnelles : table Ciqual (Anses) et USDA FoodData Central.</p>
+          <p>Crédits photo : les photos des recettes, des moments de la roue et de la page Hydratation &amp; sport proviennent de <a href="https://www.pexels.com/fr-fr/">Pexels</a>. Elles sont utilisées selon la <a href="https://www.pexels.com/fr-fr/license/">licence Pexels</a>, qui autorise leur usage gratuit, y compris commercial. Les droits restent à leurs photographes. Le logo et les visuels de l’application appartiennent à Hylens.</p>
         </div></details>
         <span>© 2026 Hylens IA</span>
       </div>
@@ -641,8 +745,8 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 
   /* ---- Scan : la vidéo tourne quand elle est à l'écran ---- */
   var scanV = $("scanVideo"), scanSeen = false;
-  function scanSync() { if (scanSeen && !PAUSED) { var pl = scanV.play(); if (pl && pl.catch) pl.catch(function () {}); } else scanV.pause(); }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { scanSeen = e.isIntersecting; scanSync(); }); }, { threshold: 0.2 }).observe(scanV);
+  function scanSync() { if (!scanV) return; if (scanSeen && !PAUSED) { var pl = scanV.play(); if (pl && pl.catch) pl.catch(function () {}); } else scanV.pause(); }
+  if (scanV && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { scanSeen = e.isIntersecting; scanSync(); }); }, { threshold: 0.2 }).observe(scanV);
 
   /* ---- Page d'essai : 3 aliments Ciqual, saisie libre avec correcteur, 3 anneaux ---- */
   var TRY_MAX = 3, tryPlate = [], tryData = null, tryLoad = null, tryOpener = null;
@@ -772,7 +876,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
     if (open) { tryOpener = document.activeElement; loadTry().catch(function () {}); $("tryInput").focus(); }
     else if (tryOpener) tryOpener.focus();
   }
-  $("tryOpen").onclick = function () { tryShow(true); };
+  if ($("tryOpen")) $("tryOpen").onclick = function () { tryShow(true); };
   $("tryClose").onclick = function () { tryShow(false); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("tryPage").hidden) tryShow(false); });
   tryRender(); tryTotals();
@@ -784,7 +888,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
   var sets = function (v) { return Number.isInteger(v) ? String(v) : "≈ " + Math.max(1, Math.round(v)); };
   function drawZones() {
     var svg = $("zones"), NS = "http://www.w3.org/2000/svg";
-    $("mann").src = "../assets/mannequin-" + side + ".jpg";
+    $("mann").src = "../assets/mannequin-" + side + ".png";
     $("mann").alt = T(side === "front" ? "Anatomical mannequin, front view" : "Anatomical mannequin, back view");
     svg.textContent = "";
     MUSCLES.zones[side].forEach(function (z) {
@@ -1045,7 +1149,7 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
     if (p >= 1) { if (!filmV.paused) filmV.pause(); } else playFilm();
     // On arrive doucement dans le noir, la vidéo tourne tant qu'on est dans la zone, puis retour aux carpes.
     var rz = nuit.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (h * 0.9 - rz.top) / (h * 0.65))), leave = Math.max(0, Math.min(1, (rz.bottom - h * 0.2) / (h * 0.6))), o = Math.min(enter, leave);
-    dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden";
+    dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden"; var mt = Math.max(0, rz.top), mb = Math.min(h, rz.bottom), mk = "linear-gradient(180deg, transparent " + mt.toFixed(0) + "px, #000 " + (mt + 140).toFixed(0) + "px, #000 " + (mb - 220).toFixed(0) + "px, transparent " + mb.toFixed(0) + "px)"; dusk.style.webkitMaskImage = mk; dusk.style.maskImage = mk;
     if (o > 0 && !PAUSED) { if (duskV.paused) { duskV.muted = true; var dp = duskV.play(); if (dp && dp.catch) dp.catch(function () {}); } } else if (!duskV.paused) duskV.pause();
     bar.classList.toggle("on", y > 40);
     defis.forEach(function (d) { var r = d.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) d.style.setProperty("--py", (((r.top + r.height / 2) / h - 0.5) * -26).toFixed(1) + "px"); });
@@ -1170,5 +1274,22 @@ footer details div { margin-top: 10px; display: flex; flex-direction: column; ga
 })();
 </script>
 
+<script>(function(){function m(){if(location.hash==="#mentions"){var d=document.getElementById("mentions");if(d){d.open=true;d.scrollIntoView();}}}addEventListener("hashchange",m);addEventListener("load",m);})();</script>
+<script>(function(){
+  var z=document.getElementById("eau"),g=document.getElementById("eauGap");if(!z)return;
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function c(x){return Math.max(0,Math.min(1,x));}
+  function size(){if(g)g.style.height=z.offsetHeight+"px";}
+  function tick(){
+    var h=innerHeight,r=z.getBoundingClientRect();
+    var enter=c((h*0.95-r.top)/(h*0.55)), leave=c((r.bottom-h*0.08)/(h*0.55)), o=Math.min(enter,leave);
+    if(still){o=enter>0?1:0;}
+    z.style.setProperty("--o",o.toFixed(3));
+    z.style.setProperty("--ty",(still?0:((1-enter)*70-(1-leave)*70)).toFixed(1)+"px");
+    if(o>0.6)z.classList.add("on");
+  }
+  var t=false;addEventListener("scroll",function(){if(t)return;t=true;requestAnimationFrame(function(){t=false;tick();});},{passive:true});
+  addEventListener("resize",function(){size();tick();});size();tick();
+})();</script>
 </body>
 </html>

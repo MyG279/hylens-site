@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recettes de boissons pour le sport et l’hydratation | Hylens IA</title>
+<meta name="description" content="15 boissons maison pour bien s’hydrater au sport : endurance, séance intense, chaleur, récupération et quotidien, avec leur nutrition et leurs électrolytes.">
+<link rel="canonical" href="https://www.hylensia.fr/fr/recettes.html">
+<link rel="alternate" hreflang="fr" href="https://www.hylensia.fr/fr/recettes.html">
+<link rel="alternate" hreflang="en" href="https://www.hylensia.fr/recipes.html">
+<link rel="alternate" hreflang="x-default" href="https://www.hylensia.fr/recipes.html">
+<meta property="og:title" content="Recettes de boissons pour le sport et l’hydratation | Hylens IA">
+<meta property="og:description" content="15 boissons maison pour bien s’hydrater au sport : endurance, séance intense, chaleur, récupération et quotidien, avec leur nutrition et leurs électrolytes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hylens IA">
+<meta property="og:url" content="https://www.hylensia.fr/fr/recettes.html">
+<meta property="og:image" content="https://www.hylensia.fr/assets/r/pasteque.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#030C18">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/recettes.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/logo.png" alt="" width="34" height="34">Hylens IA</a>
+    <nav class="snav" aria-label="Sections"><a href="index.html">Accueil</a><a href="recettes.html" aria-current="page">Recettes</a><a href="hydratation-sport.html">Hydratation</a></nav>
+    <div class="top-r">
+      <a class="lang" href="../recipes.html" hreflang="en" aria-label="Switch to English">EN</a>
+      <a class="btn small top-cta" href="index.html#beta">Devenir testeur</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="whero" id="roue">
+    <img class="wh-bg" src="../assets/r/pasteque.jpg" alt="" fetchpriority="high">
+    <div class="wrap wh-grid">
+      <div class="wh-copy">
+        <span class="eyebrow">Recettes Hylens</span>
+        <h1><span>Tournez la roue,</span><span>trouvez votre boisson.</span></h1>
+        <p>15 boissons maison pour l’effort, la chaleur, la récupération et tous les jours.</p>
+      </div>
+      <div class="wh-wheel">
+        <div class="wheel none spin" id="wheel" style="--rot:0deg;--step:72.0deg;--c:#3DD6D0">
+            <div class="w-ring" style="background:conic-gradient(from -36deg, color-mix(in srgb, #3DD6D0 46%, #06182B) 0deg 72deg, color-mix(in srgb, #B9A4FF 46%, #06182B) 72deg 144deg, color-mix(in srgb, #FF8A7D 46%, #06182B) 144deg 216deg, color-mix(in srgb, #FFD66B 46%, #06182B) 216deg 288deg, color-mix(in srgb, #3DD6B0 46%, #06182B) 288deg 360deg)"></div>
+            <button type="button" class="w-item" style="--i:0;--c:#3DD6D0" aria-pressed="false" aria-label="Endurance"><span class="w-in"><img src="../assets/r/m-endurance.jpg" alt=""><span>Endurance</span></span></button><button type="button" class="w-item" style="--i:1;--c:#B9A4FF" aria-pressed="false" aria-label="Intense"><span class="w-in"><img src="../assets/r/m-intense.jpg" alt=""><span>Intense</span></span></button><button type="button" class="w-item" style="--i:2;--c:#FF8A7D" aria-pressed="false" aria-label="Chaleur"><span class="w-in"><img src="../assets/r/m-chaleur.jpg" alt=""><span>Chaleur</span></span></button><button type="button" class="w-item" style="--i:3;--c:#FFD66B" aria-pressed="false" aria-label="Récupération"><span class="w-in"><img src="../assets/r/m-recup.jpg" alt=""><span>Récupération</span></span></button><button type="button" class="w-item" style="--i:4;--c:#3DD6B0" aria-pressed="false" aria-label="Au quotidien"><span class="w-in"><img src="../assets/r/m-quotidien.jpg" alt=""><span>Au quotidien</span></span></button>
+            <button type="button" class="w-center" id="wAll"><small id="wRule">Votre moment ?</small><b id="wName">15 recettes</b></button>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec lsec" id="liste">
+    <div class="wrap">
+      <div class="bar-head">
+        <div><span class="eyebrow">Le bar à recettes</span><h2>Votre prochaine gorgée préférée.</h2></div>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Rechercher une recette</span><input type="search" id="q" placeholder="Un fruit, une envie…" autocomplete="off"></label>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="tb-btn" id="fOpen" aria-expanded="false" aria-controls="fPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filtrer <span class="fcount" id="fCount" hidden></span></button>
+        <p class="rcount" id="rCount" aria-live="polite">15 recettes</p>
+        <label class="sortl">Trier<select id="sort"><option value="reco">Recommandées</option><option value="fast">Les plus rapides</option><option value="sugar">Les moins sucrées</option><option value="sodium">Les plus riches en sodium</option></select></label>
+      </div>
+      <div class="fpanel" id="fPanel" hidden>
+        <div class="fp-grid"><fieldset hidden><legend>Moment</legend><label class="ck"><input type="checkbox" name="moment" value="endurance"><span>Endurance</span></label><label class="ck"><input type="checkbox" name="moment" value="intense"><span>Intense</span></label><label class="ck"><input type="checkbox" name="moment" value="chaleur"><span>Chaleur</span></label><label class="ck"><input type="checkbox" name="moment" value="recup"><span>Récupération</span></label><label class="ck"><input type="checkbox" name="moment" value="quotidien"><span>Au quotidien</span></label></fieldset><fieldset><legend>Sport</legend><label class="ck"><input type="checkbox" name="sport" value="run"><span>Course</span></label><label class="ck"><input type="checkbox" name="sport" value="bike"><span>Vélo</span></label><label class="ck"><input type="checkbox" name="sport" value="gym"><span>Muscu</span></label><label class="ck"><input type="checkbox" name="sport" value="team"><span>Sports co</span></label><label class="ck"><input type="checkbox" name="sport" value="hike"><span>Rando</span></label></fieldset><fieldset><legend>Temps de préparation</legend><label class="ck"><input type="checkbox" name="time" value="quick"><span>5 min ou moins</span></label><label class="ck"><input type="checkbox" name="time" value="mid"><span>6 à 15 min</span></label><label class="ck"><input type="checkbox" name="time" value="infusion"><span>Avec infusion</span></label></fieldset><fieldset><legend>Régime</legend><label class="ck"><input type="checkbox" name="diet" value="nosugar"><span>Sans sucre ajouté</span></label><label class="ck"><input type="checkbox" name="diet" value="vegan"><span>Vegan</span></label><label class="ck"><input type="checkbox" name="diet" value="nolactose"><span>Sans lactose</span></label><label class="ck"><input type="checkbox" name="diet" value="nocaffeine"><span>Sans caféine</span></label></fieldset><fieldset><legend>Saison</legend><label class="ck"><input type="checkbox" name="season" value="summer"><span>Été et canicule</span></label><label class="ck"><input type="checkbox" name="season" value="winter"><span>Hiver</span></label><label class="ck"><input type="checkbox" name="season" value="year"><span>Toute l’année</span></label></fieldset></div>
+        <div class="fp-actions"><button type="button" class="btn ghost small" id="fClear">Effacer les filtres</button><button type="button" class="btn small" id="fDone">Voir les recettes</button></div>
+      </div>
+      <div class="active" id="fActive"></div>
+      <ul class="grid" id="grid">
+        <li class="g-head" data-head="endurance" style="--c:#3DD6D0"><img src="../assets/r/m-endurance.jpg" alt=""><div><b>Endurance</b><small>&gt; 1 h · sucre + sel</small></div><i></i></li>
+        <li class="g-head" data-head="intense" style="--c:#B9A4FF"><img src="../assets/r/m-intense.jpg" alt=""><div><b>Intense</b><small>&lt; 1 h · l’eau suffit</small></div><i></i></li>
+        <li class="g-head" data-head="chaleur" style="--c:#FF8A7D"><img src="../assets/r/m-chaleur.jpg" alt=""><div><b>Chaleur</b><small>+ sel · 1 à 2 L de sueur / h</small></div><i></i></li>
+        <li class="g-head" data-head="recup" style="--c:#FFD66B"><img src="../assets/r/m-recup.jpg" alt=""><div><b>Récupération</b><small>× 1,5 · le poids perdu</small></div><i></i></li>
+        <li class="g-head" data-head="quotidien" style="--c:#3DD6B0"><img src="../assets/r/m-quotidien.jpg" alt=""><div><b>Au quotidien</b><small>2–2,5 L · par jour, repas compris</small></div><i></i></li>
+        <li data-moment="endurance" data-sport="run bike hike" data-time="quick" data-diet="nolactose nocaffeine" data-season="year" data-prep="5" data-sugar="11.9" data-na="579" data-order="0" data-q="citron-miel endurance pendant l’effort, au-dela d’1 h 1 l d’eau (dont 100 ml tiede) 60 g de miel (3 c. a soupe) 40 ml de jus de citron (1 citron) 1,5 g de sel fin (¼ c. a cafe)">
+          <a class="rc" href="recettes/citron-miel.html" style="--c:#3DD6D0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/citron-miel.jpg" alt="Verre de citronnade avec une rondelle de citron"><span class="rc-tag">Endurance</span></span>
+            <b>Citron-miel</b>
+            <span class="rc-when">Pendant l’effort, au-delà d’1 h</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="endurance" data-sport="run bike hike" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="2" data-sugar="11.2" data-na="600" data-order="1" data-q="orange coupee endurance pendant l’effort, au-dela d’1 h 500 ml de pur jus d’orange (100 % jus, sans sucre ajoute) 500 ml d’eau fraiche 1,5 g de sel fin (¼ c. a cafe)">
+          <a class="rc" href="recettes/orange-coupee.html" style="--c:#3DD6D0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/orange.jpg" alt="Grand verre de jus d’orange avec une paille"><span class="rc-tag">Endurance</span></span>
+            <b>Orange coupée</b>
+            <span class="rc-when">Pendant l’effort, au-delà d’1 h</span>
+            <span class="rc-foot"><small>2 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="intense" data-sport="gym team run" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="2" data-sugar="0.1" data-na="264" data-order="2" data-q="pre-seance citron vert intense 3 a 4 h avant une seance intense 450 ml d’eau fraiche 15 ml de jus de citron vert (½ citron vert) 0,3 g de sel (1 petite pincee) 3 ou 4 glacons">
+          <a class="rc" href="recettes/pre-seance-citron-vert.html" style="--c:#B9A4FF">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/citron-vert.jpg" alt="Verre d’eau au citron vert, avec des rondelles de citron vert"><span class="rc-tag">Intense</span></span>
+            <b>Pré-séance citron vert</b>
+            <span class="rc-when">3 à 4 h avant une séance intense</span>
+            <span class="rc-foot"><small>2 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="recup" data-sport="run team gym" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="summer" data-prep="3" data-sugar="7.6" data-na="205" data-order="3" data-q="le coco agrumes recuperation apres avoir bouge 300 ml d’eau de coco nature (sans sucre ajoute) 200 ml d’eau fraiche 80 ml de jus d’orange (1 orange) 20 ml de jus de citron (½ citron) 1 pincee de sel, seulement apres un effort long ou au chaud">
+          <a class="rc" href="recettes/coco-agrumes.html" style="--c:#FFD66B">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/coco.jpg" alt="Coco agrumes servi avec une noix de coco et des oranges"><span class="rc-tag">Récupération</span></span>
+            <b>Le coco agrumes</b>
+            <span class="rc-when">Après avoir bougé</span>
+            <span class="rc-foot"><small>3 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="chaleur" data-sport="run bike hike" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="summer" data-prep="5" data-sugar="9.2" data-na="544" data-order="4" data-q="le rose tonique chaleur fraicheur fruitee, journee chaude 300 g de chair de pasteque, sans pepins 200 ml d’eau froide 15 ml de jus de citron vert (½ citron vert) 0,7 g de sel (2 bonnes pincees) 4 feuilles de basilic 4 glacons">
+          <a class="rc" href="recettes/rose-tonique.html" style="--c:#FF8A7D">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/pasteque.jpg" alt="Jus de pastèque au basilic dans un verre avec des glaçons"><span class="rc-tag">Chaleur</span></span>
+            <b>Le rose tonique</b>
+            <span class="rc-when">Fraîcheur fruitée, journée chaude</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="recup" data-sport="gym run team" data-time="quick" data-diet="" data-season="year" data-prep="3" data-sugar="16.8" data-na="445" data-order="5" data-q="lait chocolate maison recuperation dans l’heure apres l’effort 300 ml de lait demi-ecreme 6 g de cacao en poudre non sucre (1 c. a soupe rase) 7 g de miel (1 c. a cafe)">
+          <a class="rc" href="recettes/lait-chocolate.html" style="--c:#FFD66B">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/chocolat.jpg" alt="Boisson chocolatée glacée dans un gobelet"><span class="rc-tag">Récupération</span></span>
+            <b>Lait chocolaté maison</b>
+            <span class="rc-when">Dans l’heure après l’effort</span>
+            <span class="rc-foot"><small>3 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="recup" data-sport="gym run bike" data-time="quick" data-diet="nosugar nocaffeine" data-season="year" data-prep="5" data-sugar="21.9" data-na="619" data-order="6" data-q="smoothie banane recuperation dans l’heure apres l’effort 250 ml de lait demi-ecreme ou de boisson soja 1 banane bien mure (120 g sans la peau) 0,3 g de sel (1 pincee) 3 ou 4 glacons">
+          <a class="rc" href="recettes/smoothie-banane.html" style="--c:#FFD66B">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/smoothie.jpg" alt="Smoothie versé dans un verre"><span class="rc-tag">Récupération</span></span>
+            <b>Smoothie banane</b>
+            <span class="rc-when">Dans l’heure après l’effort</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="quotidien" data-sport="" data-time="infusion" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="5" data-sugar="0.0" data-na="10" data-order="7" data-q="le green refresh au quotidien le reflexe quotidien 500 ml d’eau fraiche 80 g de concombre (¼ de concombre) ½ citron vert 6 feuilles de menthe 4 glacons">
+          <a class="rc" href="recettes/green-refresh.html" style="--c:#3DD6B0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/hero.jpg" alt="Eau infusée au concombre, citron vert et menthe avec des glaçons"><span class="rc-tag">Au quotidien</span></span>
+            <b>Le green refresh</b>
+            <span class="rc-when">Le réflexe quotidien</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="quotidien" data-sport="" data-time="infusion" data-diet="nolactose nocaffeine" data-season="summer" data-prep="10" data-sugar="4.0" data-na="11" data-order="8" data-q="rooibos glace peche au quotidien l’apres-midi 1 l d’eau (300 ml chaude + 700 ml froide) 2 sachets de rooibos 1 peche bien mure (environ 150 g) 20 g de miel (1 c. a soupe) 4 feuilles de menthe">
+          <a class="rc" href="recettes/the-glace-peche.html" style="--c:#3DD6B0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/the-peche.jpg" alt="Rooibos glacé à la pêche avec glaçons et menthe"><span class="rc-tag">Au quotidien</span></span>
+            <b>Rooibos glacé pêche</b>
+            <span class="rc-when">L’après-midi</span>
+            <span class="rc-foot"><small>10 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="quotidien" data-sport="" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="3" data-sugar="0.0" data-na="20" data-order="9" data-q="petillante agrumes-framboise au quotidien pendant les repas 1 l d’eau gazeuse bien froide 1 citron non traite ½ orange non traitee 80 g de framboises (une poignee) 6 feuilles de menthe">
+          <a class="rc" href="recettes/petillante-agrumes-framboise.html" style="--c:#3DD6B0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/petillante.jpg" alt="Verres d’eau pétillante au citron, menthe et framboises"><span class="rc-tag">Au quotidien</span></span>
+            <b>Pétillante agrumes-framboise</b>
+            <span class="rc-when">Pendant les repas</span>
+            <span class="rc-foot"><small>3 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="endurance" data-sport="run bike hike" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="3" data-sugar="8.1" data-na="566" data-order="10" data-q="carotte-orange d’effort endurance sortie longue, plus d’une heure 250 ml de pur jus de carotte 250 ml de jus d’orange 500 ml d’eau fraiche 1 g de sel fin (¼ c. a cafe rase)">
+          <a class="rc" href="recettes/carotte-orange.html" style="--c:#3DD6D0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/carotte.jpg" alt="Verre de jus de carotte et d’orange, avec des carottes, une orange et du gingembre"><span class="rc-tag">Endurance</span></span>
+            <b>Carotte-orange d’effort</b>
+            <span class="rc-when">Sortie longue, plus d’une heure</span>
+            <span class="rc-foot"><small>3 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="intense" data-sport="run bike team gym" data-time="quick" data-diet="nosugar vegan nolactose nocaffeine" data-season="year" data-prep="3" data-sugar="15.5" data-na="250" data-order="11" data-q="betterave-orange intense 2 a 3 h avant la seance 150 ml de pur jus de betterave 150 ml de jus d’orange 100 ml d’eau fraiche 3 glacons">
+          <a class="rc" href="recettes/betterave-orange.html" style="--c:#B9A4FF">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/betterave.jpg" alt="Verre de jus de betterave rouge entouré de betterave, concombre et myrtilles"><span class="rc-tag">Intense</span></span>
+            <b>Betterave-orange</b>
+            <span class="rc-when">2 à 3 h avant la séance</span>
+            <span class="rc-foot"><small>3 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="chaleur" data-sport="run bike hike team" data-time="quick" data-diet="vegan nolactose nocaffeine" data-season="summer" data-prep="5" data-sugar="7.4" data-na="738" data-order="12" data-q="limonade salee chaleur canicule, chantier, longue sortie 1 l d’eau froide (dont 200 ml tiede) 80 ml de jus de citron (2 citrons) 30 g de sucre (2 c. a soupe) 2 g de sel fin (⅓ c. a cafe) glacons">
+          <a class="rc" href="recettes/limonade-salee.html" style="--c:#FF8A7D">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/limonade.jpg" alt="Limonade versée dans un verre, entourée de citrons"><span class="rc-tag">Chaleur</span></span>
+            <b>Limonade salée</b>
+            <span class="rc-when">Canicule, chantier, longue sortie</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="quotidien" data-sport="" data-time="infusion" data-diet="nosugar vegan nolactose nocaffeine" data-season="summer" data-prep="5" data-sugar="0.0" data-na="10" data-order="13" data-q="hibiscus glace au quotidien l’apres-midi, a la place du soda 1 l d’eau (500 ml bouillante + 500 ml froide) 10 g de fleurs d’hibiscus sechees (2 c. a soupe) ½ citron vert 6 feuilles de menthe">
+          <a class="rc" href="recettes/hibiscus-glace.html" style="--c:#3DD6B0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/hibiscus.jpg" alt="Infusion d’hibiscus glacée, rouge, avec de la menthe"><span class="rc-tag">Au quotidien</span></span>
+            <b>Hibiscus glacé</b>
+            <span class="rc-when">L’après-midi, à la place du soda</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+        <li data-moment="quotidien" data-sport="" data-time="infusion" data-diet="nolactose nocaffeine" data-season="winter" data-prep="5" data-sugar="4.8" data-na="11" data-order="14" data-q="citron chaud gingembre au quotidien en hiver, matin ou soir 300 ml d’eau chaude (environ 80 °c, pas bouillante) 20 ml de jus de citron (½ citron) 5 g de gingembre frais (3 fines tranches) 7 g de miel (1 c. a cafe)">
+          <a class="rc" href="recettes/citron-chaud-gingembre.html" style="--c:#3DD6B0">
+            <span class="rc-ph"><img loading="lazy" src="../assets/r/citron-chaud.jpg" alt="Tasse de boisson chaude au citron vue de dessus"><span class="rc-tag">Au quotidien</span></span>
+            <b>Citron chaud gingembre</b>
+            <span class="rc-when">En hiver, matin ou soir</span>
+            <span class="rc-foot"><small>5 min</small><span class="rc-see">Voir la recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+      </ul>
+      <p class="empty" id="empty" hidden>Aucune recette ne correspond à ces filtres. <button type="button" class="btn ghost small" id="fClear2">Effacer les filtres</button></p>
+    </div>
+  </section>
+  <section class="sec contrib" id="partager">
+    <div class="wrap ct-grid">
+      <form class="ct-card ct-share" id="fShare" data-anim>
+        <span class="ct-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Partagez votre recette</h2>
+        <p>Une boisson maison qui vous réussit ? Envoyez-la : les meilleures rejoindront le site.</p>
+        <label>Nom de la boisson<input name="name" required maxlength="80"></label>
+        <label>Ingrédients et quantités<textarea name="ing" rows="3" required maxlength="800"></textarea></label>
+        <label>Préparation<textarea name="steps" rows="2" maxlength="800"></textarea></label>
+        <div class="ct-row"><label>Pour quel moment ?<select name="when"><option>Peu importe</option><option>Endurance</option><option>Intense</option><option>Chaleur</option><option>Récupération</option><option>Au quotidien</option></select></label>
+        <label>Votre prénom (facultatif)<input name="who" maxlength="40"></label></div>
+        <button class="btn" type="submit">Envoyer ma recette <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <small>Votre messagerie s’ouvre avec la recette prête à envoyer.</small>
+      </form>
+      <div class="ct-side">
+        <form class="ct-card ct-miss" id="fMiss" data-anim>
+          <span class="ct-ic">?</span>
+          <h2>Vous ne trouvez pas ?</h2>
+          <p>Dites-nous la boisson ou la situation qui vous manque, on s’en occupe.</p>
+          <textarea name="msg" rows="3" required maxlength="600" placeholder="Ex. : une boisson pour le vélo en hiver, sans sucre…" aria-label="Vous ne trouvez pas ?"></textarea>
+          <button class="btn ghost" type="submit">Envoyer ma demande</button>
+        </form>
+        <div class="ct-card ct-soon" data-anim aria-disabled="true">
+          <span class="soon-tag">Bientôt</span>
+          <h2>Les stats de votre boisson</h2>
+          <p>Entrez vos ingrédients et voyez le sucre, le sodium et la tonicité de votre propre boisson.</p>
+          <div class="soon-vis" aria-hidden="true"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:85%"></i><i style="--h:55%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ritual">
+    <div class="wrap"><div class="rit" data-anim>
+      <div><span class="rit-tag">Le petit rituel</span><h2><span>La bonne habitude ?</span><span>Celle qui vous fait plaisir.</span></h2></div>
+      <p>Gardez une carafe à portée de main, variez les saveurs et buvez un peu tout au long de la journée. L’eau reste votre meilleure alliée.</p>
+    </div></div>
+  </section>
+
+  <section class="install">
+    <div class="wrap"><div class="ins">
+      <img class="ins-logo" src="../assets/logo.png" alt="" width="96" height="96">
+      <div class="ins-copy">
+        <span class="eyebrow">L’app Hylens</span>
+        <h2><span>Chaque verre compte.</span><span>Hylens les compte pour vous.</span></h2>
+        <p>Notez vos boissons et vos séances : Hylens vous rappelle de boire et vous dit quoi préparer.</p>
+      </div>
+      <div class="ins-cta"><a class="btn" href="index.html#beta">Rejoindre la bêta gratuite <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><small>Android maintenant · iPhone bientôt</small></div>
+    </div></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-top"><div><span class="brand"><img src="../assets/logo.png" alt="" width="34" height="34">Hylens IA</span><p>Bien boire, mieux bouger.</p></div></div>
+    <div class="f-bot"><p>© 2026 Hylens IA · Le goût de bien s’hydrater. Photos : Hylens et Pexels. <a href="https://www.pexels.com/fr-fr/license/">Licence Pexels</a> · <a href="index.html#mentions">Mentions légales</a></p><p>Repères généraux pour des adultes en bonne santé, d’après les recommandations de l’ACSM et de l’EFSA. Ils ne remplacent pas un avis médical, notamment en cas d’hypertension, de maladie rénale ou cardiaque, de diabète ou de grossesse.</p></div>
+  </div>
+</footer>
+<div class="mcta" id="mcta" aria-hidden="true">
+  <img src="../assets/logo.png" alt="" width="40" height="40">
+  <span class="mcta-t"><b>Hylens IA</b><small>Gratuit · Android, iPhone bientôt</small></span>
+  <a class="btn small" href="index.html#beta" tabindex="-1">Télécharger</a>
+</div>
+<script>
+(function () {
+  var b = document.getElementById("mcta"), a = b.querySelector("a"), hide = false;
+  var t = [].slice.call(document.querySelectorAll(".hs-app, .install, footer, .top-cta"));
+  function u() {
+    var on = window.scrollY > 480 && !hide;
+    b.classList.toggle("on", on); b.setAttribute("aria-hidden", on ? "false" : "true"); a.tabIndex = on ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.__v = en.isIntersecting; });
+      hide = t.some(function (x) { return x.__v; }); u();
+    });
+    t.forEach(function (x) { io.observe(x); });
+  }
+  window.addEventListener("scroll", u, { passive: true }); u();
+})();
+
+(function () {
+  var CFG = {"results": "{n} recette|{n} recettes", "remove": "Effacer les filtres", "mix": [{"n": "Citron-miel", "h": "recettes/citron-miel.html", "i": "../assets/r/citron-miel.jpg"}, {"n": "Orange coupée", "h": "recettes/orange-coupee.html", "i": "../assets/r/orange.jpg"}, {"n": "Pré-séance citron vert", "h": "recettes/pre-seance-citron-vert.html", "i": "../assets/r/citron-vert.jpg"}, {"n": "Le coco agrumes", "h": "recettes/coco-agrumes.html", "i": "../assets/r/coco.jpg"}, {"n": "Le rose tonique", "h": "recettes/rose-tonique.html", "i": "../assets/r/pasteque.jpg"}, {"n": "Lait chocolaté maison", "h": "recettes/lait-chocolate.html", "i": "../assets/r/chocolat.jpg"}, {"n": "Smoothie banane", "h": "recettes/smoothie-banane.html", "i": "../assets/r/smoothie.jpg"}, {"n": "Le green refresh", "h": "recettes/green-refresh.html", "i": "../assets/r/hero.jpg"}, {"n": "Rooibos glacé pêche", "h": "recettes/the-glace-peche.html", "i": "../assets/r/the-peche.jpg"}, {"n": "Pétillante agrumes-framboise", "h": "recettes/petillante-agrumes-framboise.html", "i": "../assets/r/petillante.jpg"}, {"n": "Carotte-orange d’effort", "h": "recettes/carotte-orange.html", "i": "../assets/r/carotte.jpg"}, {"n": "Betterave-orange", "h": "recettes/betterave-orange.html", "i": "../assets/r/betterave.jpg"}, {"n": "Limonade salée", "h": "recettes/limonade-salee.html", "i": "../assets/r/limonade.jpg"}, {"n": "Hibiscus glacé", "h": "recettes/hibiscus-glace.html", "i": "../assets/r/hibiscus.jpg"}, {"n": "Citron chaud gingembre", "h": "recettes/citron-chaud-gingembre.html", "i": "../assets/r/citron-chaud.jpg"}], "old": {"r-citron-miel": "recettes/citron-miel.html", "r-orange": "recettes/orange-coupee.html", "r-citron-vert": "recettes/pre-seance-citron-vert.html", "r-coco": "recettes/coco-agrumes.html", "r-pasteque": "recettes/rose-tonique.html", "r-chocolat": "recettes/lait-chocolate.html", "r-smoothie": "recettes/smoothie-banane.html", "r-concombre": "recettes/green-refresh.html", "r-the-peche": "recettes/the-glace-peche.html", "r-petillante": "recettes/petillante-agrumes-framboise.html", "r-carotte": "recettes/carotte-orange.html", "r-betterave": "recettes/betterave-orange.html", "r-limonade": "recettes/limonade-salee.html", "r-hibiscus": "recettes/hibiscus-glace.html", "r-citron-chaud": "recettes/citron-chaud-gingembre.html"}, "cats": ["endurance", "intense", "chaleur", "recup", "quotidien"], "all": "Toutes", "counts": ["3 recettes", "2 recettes", "2 recettes", "3 recettes", "5 recettes"], "total": "15 recettes", "mail": "contact@hectorone.fr", "subjRec": "Recette Hylens : ", "subjMiss": "Recette recherchée sur Hylens", "lab": {"name": "Nom de la boisson", "ing": "Ingrédients et quantités", "steps": "Préparation", "when": "Pour quel moment ?", "who": "Votre prénom (facultatif)"}, "names": ["Endurance", "Intense", "Chaleur", "Récupération", "Au quotidien"], "rules": ["> 1 h · sucre + sel", "< 1 h · l’eau suffit", "+ sel · 1 à 2 L de sueur / h", "× 1,5 · le poids perdu", "2–2,5 L · par jour, repas compris"], "texts": ["Au-delà d’une heure, l’eau seule ne suffit plus : un peu de sucre et de sel.", "Séance courte : arrivez bien hydraté, puis de l’eau pendant l’effort.", "La sueur emporte surtout du sel : salez un peu plus et buvez frais.", "Reboire 1,5 fois le poids perdu, avec des protéines et un peu de sel.", "Rendre l’eau plus agréable pour en boire sans y penser."], "colors": ["#3DD6D0", "#B9A4FF", "#FF8A7D", "#FFD66B", "#3DD6B0"], "imgs": ["../assets/r/m-endurance.jpg", "../assets/r/m-intense.jpg", "../assets/r/m-chaleur.jpg", "../assets/r/m-recup.jpg", "../assets/r/m-quotidien.jpg"], "choose": "Votre moment ?", "allName": "Toutes les recettes", "allRule": "15 boissons maison", "allText": "Du verre du matin à la gourde d’effort : choisissez un moment sur la roue pour affiner.", "allImg": "../assets/r/hero.jpg"};
+  /* ---- liste : filtres et tri ---- */
+  var FAM = ["moment", "sport", "time", "diet", "season"];
+  var grid = document.getElementById("grid"), panel = document.getElementById("fPanel"), openB = document.getElementById("fOpen");
+  var heads = {}; [].slice.call(grid.querySelectorAll(".g-head")).forEach(function (h) { heads[h.dataset.head] = h; });
+  var items = [].slice.call(grid.querySelectorAll("li:not(.g-head)")), boxes = [].slice.call(panel.querySelectorAll("input")), sortS = document.getElementById("sort");
+  function state() { var s = {}; FAM.forEach(function (f) { s[f] = []; }); boxes.forEach(function (b) { if (b.checked) s[b.name].push(b.value); }); return s; }
+  function ok(li, s) { return FAM.every(function (f) { if (!s[f].length) return true; var have = (li.getAttribute("data-" + f) || "").split(" "); return s[f].some(function (v) { return have.indexOf(v) >= 0; }); }); }
+  var SORT = {
+    reco: function (a, b) { return a.dataset.order - b.dataset.order; },
+    fast: function (a, b) { return (a.dataset.prep - b.dataset.prep) || (a.dataset.order - b.dataset.order); },
+    sugar: function (a, b) { return (a.dataset.sugar - b.dataset.sugar) || (a.dataset.order - b.dataset.order); },
+    sodium: function (a, b) { return (b.dataset.na - a.dataset.na) || (a.dataset.order - b.dataset.order); }
+  };
+  var qIn = document.getElementById("q"), pills = [].slice.call(document.querySelectorAll(".pill"));
+  function fold(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function apply(save) {
+    var s = state(), n = 0, words = fold(qIn.value).split(/\s+/).filter(Boolean), act = document.getElementById("fActive"), k = 0;
+    var sorted = items.slice().sort(SORT[sortS.value] || SORT.reco);
+    CFG.cats.forEach(function (c) {
+      var h = heads[c], k = 0; grid.appendChild(h);
+      sorted.forEach(function (li) { if (li.dataset.moment !== c) return; grid.appendChild(li); var y = ok(li, s) && words.every(function (w) { return li.dataset.q.indexOf(w) >= 0; }); li.hidden = !y; if (y) { n++; k++; } });
+      h.hidden = !k;
+    });
+    var p = CFG.results.split("|"); document.getElementById("rCount").textContent = (n === 1 ? p[0] : p[1]).replace("{n}", n);
+    document.getElementById("empty").hidden = n > 0;
+    act.textContent = "";
+    boxes.forEach(function (b) {
+      if (!b.checked) return; k++;
+      var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = b.parentNode.textContent.trim() + " ×";
+      c.setAttribute("aria-label", CFG.remove + " " + b.parentNode.textContent.trim());
+      c.onclick = function () { b.checked = false; apply(true); }; act.appendChild(c);
+    });
+    pills.forEach(function (p) {
+      var v = p.dataset.pill, on = v === "all" ? !s.moment.length && !s.time.length : v === "quick" ? s.time.indexOf("quick") >= 0 : s.moment.indexOf(v) >= 0;
+      p.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var fc = document.getElementById("fCount"); fc.hidden = !k; fc.textContent = k;
+    if (window.__sync) window.__sync();
+    if (save) {
+      var q = []; FAM.forEach(function (f) { if (s[f].length) q.push(f + "=" + s[f].join(",")); });
+      if (sortS.value !== "reco") q.push("sort=" + sortS.value);
+      try { history.replaceState(null, "", location.pathname + (q.length ? "?" + q.join("&") : "")); } catch (e) {}
+    }
+  }
+  function clear() { boxes.forEach(function (b) { b.checked = false; }); apply(true); }
+  function show(open) { panel.hidden = !open; openB.setAttribute("aria-expanded", open ? "true" : "false"); if (open) boxes[0].focus(); }
+  openB.onclick = function () { show(panel.hidden); };
+  document.getElementById("fDone").onclick = function () { show(false); openB.focus(); };
+  document.getElementById("fClear").onclick = clear; document.getElementById("fClear2").onclick = clear;
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { show(false); openB.focus(); } });
+  boxes.forEach(function (b) { b.addEventListener("change", function () { apply(true); }); });
+  sortS.addEventListener("change", function () { apply(true); });
+  qIn.addEventListener("input", function () { apply(false); });
+  pills.forEach(function (p) {
+    p.onclick = function () {
+      var v = p.dataset.pill;
+      boxes.forEach(function (b) {
+        if (v === "all") { if (b.name === "moment" || b.name === "time") b.checked = false; }
+        else if (v === "quick") { if (b.name === "time" && b.value === "quick") b.checked = !b.checked; }
+        else if (b.name === "moment") b.checked = b.value === v ? !b.checked : false;
+      });
+      apply(true);
+    };
+  });
+
+  /* ---- roue des moments : tourne seule, sert de tri ---- */
+  var sel = document.getElementById("sel");
+  var wheel = document.getElementById("wheel"), btns = [].slice.call(wheel.querySelectorAll(".w-item")), mbox = boxes.filter(function (b) { return b.name === "moment"; });
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var step = 360 / btns.length, rot = 0, speed = 0, hover = false, raf = 0, x0 = null, dragged = false, last = -2;
+  var nameEl = document.getElementById("wName"), ruleEl = document.getElementById("wRule");
+  function setRot() { wheel.style.setProperty("--rot", rot.toFixed(2) + "deg"); }
+  function loop() { var goal = hover ? 0.02 : 0.14; speed += (goal - speed) * 0.04; rot += speed; setRot(); raf = requestAnimationFrame(loop); }
+  function spin(on) {
+    if (still) on = false;
+    wheel.classList.toggle("spin", on);
+    if (on && !raf) raf = requestAnimationFrame(loop);
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; speed = 0; }
+  }
+  function selected() { for (var k = 0; k < mbox.length; k++) if (mbox[k].checked) return CFG.cats.indexOf(mbox[k].value); return -1; }
+  function center(i) { nameEl.textContent = i >= 0 ? CFG.names[i] : CFG.total; ruleEl.textContent = i >= 0 ? CFG.rules[i] : CFG.choose; }
+  function syncWheel() {
+    var i = selected();
+    btns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    wheel.style.setProperty("--c", i >= 0 ? CFG.colors[i] : "#3DD6D0"); wheel.classList.toggle("none", i < 0);
+    center(i);
+    if (i >= 0) { spin(false); rot += ((-i * step - rot) % 360 + 540) % 360 - 180; setRot(); } else spin(true);
+    if (i === last || !sel) return; last = i;
+    sel.style.setProperty("--c", i >= 0 ? CFG.colors[i] : "#3DD6D0");
+    document.getElementById("selName").textContent = i >= 0 ? CFG.names[i] : CFG.allName;
+    document.getElementById("selRule").textContent = i >= 0 ? CFG.rules[i] + " · " + CFG.counts[i] : CFG.allRule;
+    document.getElementById("selText").textContent = i >= 0 ? CFG.texts[i] : CFG.allText;
+    document.getElementById("selImg").src = i >= 0 ? CFG.imgs[i] : CFG.allImg;
+    document.getElementById("selReset").hidden = i < 0;
+    sel.classList.remove("flash"); void sel.offsetWidth; sel.classList.add("flash");
+  }
+  function down() { setTimeout(function () { document.getElementById("liste").scrollIntoView({ behavior: still ? "auto" : "smooth" }); }, still ? 0 : 750); }
+  function pick(i) { var c = CFG.cats[i]; mbox.forEach(function (b) { b.checked = b.value === c; }); apply(true); down(); }
+  function none() { mbox.forEach(function (b) { b.checked = false; }); apply(true); }
+  btns.forEach(function (b, k) {
+    b.onclick = function () { if (dragged) { dragged = false; return; } pick(k); };
+    b.onmouseenter = b.onfocus = function () { center(k); };
+    b.onmouseleave = b.onblur = function () { center(selected()); };
+  });
+  wheel.addEventListener("mouseenter", function () { hover = true; });
+  wheel.addEventListener("mouseleave", function () { hover = false; center(selected()); });
+  document.getElementById("wAll").onclick = none;
+
+  /* lancer la roue d'un geste */
+  wheel.addEventListener("pointerdown", function (ev) { x0 = ev.clientX; });
+  wheel.addEventListener("pointerup", function (ev) {
+    if (x0 === null) return; var dx = ev.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) { dragged = true; setTimeout(function () { dragged = false; }, 60); if (selected() < 0 && !still) speed += dx * 0.02; }
+  });
+
+  /* ---- état de départ : adresse filtrée, anciens liens ---- */
+  var q = {}; location.search.replace(/^\?/, "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0]) q[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ""); });
+  boxes.forEach(function (b) { if (q[b.name] && q[b.name].split(",").indexOf(b.value) >= 0) b.checked = true; });
+  if (q.sort && SORT[q.sort]) sortS.value = q.sort;
+  var h = location.hash.slice(1);
+  if (CFG.old[h]) { location.replace(CFG.old[h]); return; }
+  var hm = CFG.cats.indexOf(h);
+  if (hm >= 0) { boxes.forEach(function (b) { if (b.name === "moment" && b.value === h) b.checked = true; }); }
+  window.__sync = syncWheel;
+  /* ---- envoyer une recette / une demande : messagerie prête à envoyer ---- */
+  function send(subject, body) {
+    var q = encodeURIComponent(CFG.mail), desk = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (desk) window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + q + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank", "noopener");
+    else location.href = "mailto:" + CFG.mail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  var fs = document.getElementById("fShare"), fm = document.getElementById("fMiss");
+  if (fs) fs.addEventListener("submit", function (ev) { ev.preventDefault(); var f = fs.elements;
+    send(CFG.subjRec + f.name.value, ["name", "ing", "steps", "when", "who"].map(function (k) { return CFG.lab[k] + " :\n" + f[k].value; }).join("\n\n")); });
+  if (fm) fm.addEventListener("submit", function (ev) { ev.preventDefault(); send(CFG.subjMiss, fm.elements.msg.value); });
+  apply(false);
+  if (FAM.some(function (f) { return q[f]; }) || hm >= 0) document.getElementById("liste").scrollIntoView();
+
+  /* ---- mix du jour ---- */
+  var now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5), m = CFG.mix[day % CFG.mix.length];
+  if (m && document.getElementById("mix")) { var img = document.getElementById("mixImg"); img.src = m.i; img.alt = ""; document.getElementById("mixName").textContent = m.n; document.getElementById("mix").href = m.h; }
+})();
+</script>
+</body>
+</html>
