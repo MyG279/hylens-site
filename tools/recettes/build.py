@@ -273,6 +273,10 @@ def build_main(lang, L):
     s = rep_once('dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden";',
                  'dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden"; var mt = Math.max(0, rz.top), mb = Math.min(h, rz.bottom), mk = "linear-gradient(180deg, transparent " + mt.toFixed(0) + "px, #000 " + (mt + 140).toFixed(0) + "px, #000 " + (mb - 220).toFixed(0) + "px, transparent " + mb.toFixed(0) + "px)"; dusk.style.webkitMaskImage = mk; dusk.style.maskImage = mk;', s)
     s = rep_once("</head>", ATOM_CSS + "</head>", s)
+    # image de partage à jour (titre hydratation / sport / alimentation), une par langue
+    s = s.replace('content="https://www.hylensia.fr/assets/og.jpg"', f'content="https://www.hylensia.fr/assets/og-{lang}.jpg"')
+    if 'name="twitter:image"' not in s:
+        s = rep_once("</head>", f'<meta name="twitter:image" content="https://www.hylensia.fr/assets/og-{lang}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n</head>', s)
     # SEO : nom de marque, mots clés de l'app, site
     KW = {"fr": ("hydratation, sport, alimentation, électrolytes, boissons d’effort, récupération, scan repas, calories", ["Suivi de l’hydratation et des électrolytes", "Séances de sport et charge par muscle", "Scan des repas : calories et macros", "Recettes de boissons pour le sport"]),
           "en": ("hydration, sport, nutrition, electrolytes, sports drinks, recovery, meal scan, calories", ["Hydration and electrolyte tracking", "Workouts and load per muscle", "Meal scan: calories and macros", "Drink recipes for sport"])}[lang]

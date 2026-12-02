@@ -44,7 +44,7 @@ def time_bucket(rid):
 # ---------- morceaux communs ----------
 def head(l, src, alt, title, desc, img=None, jsonld=()):
     fr_p, en_p = (src, alt) if l == "fr" else (alt, src)
-    og_img = absu(img or "assets/og.jpg")
+    og_img = absu(img or f"assets/og-{l}.jpg")
     ld = "".join(f'\n<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
     return f"""<!doctype html>
 <html lang="{l}">
@@ -64,6 +64,7 @@ def head(l, src, alt, title, desc, img=None, jsonld=()):
 <meta property="og:url" content="{absu(src)}">
 <meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_img}">
 <meta name="theme-color" content="#030C18">
 <link rel="icon" type="image/png" href="{rel(src, "assets/logo.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
