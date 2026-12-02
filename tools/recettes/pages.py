@@ -117,7 +117,7 @@ def footer(l, src, script=""):
 <footer>
   <div class="wrap">
     <div class="f-top"><div><span class="brand"><img src="{rel(src, "assets/logo.png")}" alt="" width="34" height="34">Hylens IA</span><p>{e(P["foot_tag"])}</p></div></div>
-    <div class="f-bot"><p>{e(P["copyright"])} {e(ui["credits"])} <a href="{"https://www.pexels.com/fr-fr/license/" if l == "fr" else "https://www.pexels.com/license/"}">{"Licence Pexels" if l == "fr" else "Pexels license"}</a> · <a href="{rel(src, p_home(l))}#mentions">{"Mentions légales" if l == "fr" else "Legal notice"}</a></p><p>{e(ui["note"])}</p></div>
+    <div class="f-bot"><p>{e(P["copyright"])} {e(ui["credits"])} <a href="{"https://www.pexels.com/fr-fr/license/" if l == "fr" else "https://www.pexels.com/license/"}">{"Licence Pexels" if l == "fr" else "Pexels license"}</a> · <a href="{rel(src, p_home(l))}#mentions">{"Mentions légales" if l == "fr" else "Legal notice"}</a> · <a href="{"https://api.hectorone.fr/privacy" if l == "fr" else rel(src, "privacy.html")}">{"Confidentialité" if l == "fr" else "Privacy"}</a></p><p>{e(ui["note"])}</p></div>
   </div>
 </footer>
 <div class="mcta" id="mcta" aria-hidden="true">
@@ -555,7 +555,9 @@ ul.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 def write_all(SITE):
     import sections
     import essentiel
-    (SITE / "assets/recettes.css").write_text(BASE_CSS + EXTRA_CSS + sections.CSS + essentiel.CSS)
+    import privacy
+    (SITE / "assets/recettes.css").write_text(BASE_CSS + EXTRA_CSS + sections.CSS + essentiel.CSS + privacy.CSS)
+    privacy.page(SITE)
     for l in ("fr", "en"):
         (SITE / ("fr/recettes" if l == "fr" else "recipes")).mkdir(parents=True, exist_ok=True)
         import sections

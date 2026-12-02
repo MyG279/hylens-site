@@ -874,3 +874,18 @@ ul.grid .g-head b { color: var(--ink); text-transform: none; }
 .el-grid dd { margin: 0; font-size: 14px; color: var(--ink); }
 @media (max-width: 1000px) { .el-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .el-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .el-grid li { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding: 16px; } .el-sym { grid-row: span 2; width: 46px; height: 46px; font-size: 17px; } .el-grid dl { grid-column: 1 / -1; } }
+
+/* ===== Privacy policy ===== */
+.pv { max-width: 780px; padding-block: clamp(30px, 5vw, 60px); }
+.pv h1 { font-size: clamp(32px, 4.4vw, 48px); letter-spacing: -0.03em; }
+.pv .ver { color: var(--faint); margin: 8px 0 26px; font-size: 14px; }
+.pv section, .pv .sum { padding: 22px; margin-bottom: 14px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); }
+.pv h2 { font-size: 20px; margin-bottom: 8px; letter-spacing: -0.01em; }
+.pv h3 { font-size: 16px; margin: 16px 0 4px; color: var(--aqua); }
+.pv p, .pv li { color: var(--soft); font-size: 15.5px; line-height: 1.6; }
+.pv p { margin: 8px 0; }
+.pv ul { padding-left: 20px; list-style: disc; }
+.pv table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.pv th, .pv td { text-align: left; vertical-align: top; padding: 9px 6px; border-top: 1px solid var(--line); color: var(--soft); }
+.pv th { color: var(--faint); font-weight: 600; }
+.pv .fr-link { margin-top: 20px; font-size: 14px; }

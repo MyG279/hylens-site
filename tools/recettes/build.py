@@ -18,14 +18,14 @@ LANGS = {
   "en": dict(d=EN, page="index.html", recipes="recipes.html", other_recipes="fr/recettes.html", prefix="",
              title="Hylens IA · Hydration, sport and nutrition app",
              desc="Hylens links hydration, sport and nutrition: water and electrolytes, workouts and recovery, meal scan and drink recipes. Free during the Android beta.",
-             h1='<h1><span class="h-q">Hydrate better, train better.</span> <em>Hylens is made for you.</em></h1>',
-             lede="Hylens, the AI-powered hydration app. Snap your drink or your plate: you instantly see the water, sodium and sugar, and how much you still need to drink today.",
+             h1=None, h1_lines=["Hylens,", "hydrate better,", "perform better."],
+             lede="The AI-powered hydration app. Snap your drink or your plate: you instantly see the water, sodium and sugar, and how much you still need to drink today.",
              nav_hy="Hydration", foot_scan='<a href="#scan">Meal scan</a>'),
   "fr": dict(d=FR, page="fr/index.html", recipes="fr/recettes.html", other_recipes="../recipes.html", prefix="../",
              title="Hylens IA · App hydratation, sport et alimentation",
              desc="Hylens relie hydratation, sport et alimentation : eau et électrolytes, séances et récupération, scan des repas et recettes de boissons. Gratuit en bêta Android.",
-             h1='<h1><span class="h-q">Mieux s’hydrater, mieux performer.</span> <em>Hylens est fait pour vous.</em></h1>',
-             lede="Hylens, l’app d’hydratation avec IA. Prenez en photo votre boisson ou votre assiette : vous voyez aussitôt l’eau, le sodium et le sucre, et ce qu’il vous reste à boire aujourd’hui.",
+             h1=None, h1_lines=["Hylens,", "mieux s’hydrater,", "mieux performer."],
+             lede="L’app d’hydratation avec IA. Prenez en photo votre boisson ou votre assiette : vous voyez aussitôt l’eau, le sodium et le sucre, et ce qu’il vous reste à boire aujourd’hui.",
              nav_hy="Hydratation", foot_scan='<a href="#scan">Scan repas</a>'),
 }
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -233,6 +233,36 @@ RECIPES = {
                 ("scan", "Scan your meal", "One photo of the plate: Hylens works out the calories and macros.")]},
 }
 
+def live_title(lines):
+    """Titre vivant : chaque lettre flotte et change de couleur. Mots insécables, lecteurs d'écran : aria-label."""
+    full = " ".join(lines)
+    out, k = [], 0
+    for li, line in enumerate(lines):
+        words = []
+        for w in line.split(" "):
+            letters = []
+            for ch in w:
+                letters.append(f'<span class="lt" style="--i:{k}">{e(ch)}</span>'); k += 1
+            words.append('<span class="wd">' + "".join(letters) + "</span>")
+        out.append(f'<span class="ln ln{li}" aria-hidden="true">' + " ".join(words) + "</span>")
+    return f'<h1 class="live" aria-label="{e(full)}">' + "".join(out) + "</h1>"
+
+LIVE_CSS = """
+<style>
+.hero h1.live { display: flex; flex-direction: column; align-items: center; gap: .08em; font-size: clamp(40px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -0.03em; }
+.live .ln { display: block; }
+.live .ln0 { font-size: 1.18em; }
+.live .wd { display: inline-block; white-space: nowrap; }
+.live .lt { display: inline-block; color: var(--ink); animation: ltFloat 3.6s ease-in-out infinite, ltColor 7s ease-in-out infinite; animation-delay: calc(var(--i) * -0.13s), calc(var(--i) * -0.18s); will-change: transform; }
+.live .ln0 .lt { color: var(--aqua); }
+@keyframes ltFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-0.07em) rotate(-1.5deg); } }
+@keyframes ltColor { 0%, 100% { color: #EFF7FC; } 33% { color: #3DD6D0; } 66% { color: #7CC4FF; } }
+.hero .lede { font-size: clamp(15px, 1.4vw, 18px); max-width: 48ch; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { .live .lt { animation: none; } }
+body.still .live .lt { animation-play-state: paused; }
+</style>
+"""
+
 def build_main(lang, L):
     import json
     s = git_head(L["page"]); ui = L["d"]["ui"]
@@ -242,7 +272,7 @@ def build_main(lang, L):
     s = sub_once(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{e(L["title"])}">', s)
     s = sub_once(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{e(L["desc"])}">', s)
     s = sub_once(r'"description": "[^"]*"', f'"description": "{L["desc"]}"', s)
-    s = sub_once(r"<h1>.*?</h1>", L["h1"], s)
+    s = sub_once(r"<h1>.*?</h1>", live_title(L["h1_lines"]), s)
     s = sub_once(r'<p class="lede">.*?</p>', f'<p class="lede">{e(L["lede"])}</p>', s)
     s = sub_once(r'<a class="btn" href="#scan">[^<]*</a>', "@@RECIPES@@", s)
     # « Devenir testeur » à gauche en bleu, « Voir les recettes » à droite en gris, même onglet
@@ -274,7 +304,10 @@ def build_main(lang, L):
     # zone sport : le mannequin ne déborde plus de la zone (découpe à ses bords)
     s = rep_once('dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden";',
                  'dusk.style.opacity = o.toFixed(3); dusk.style.visibility = o > 0 ? "visible" : "hidden"; var mt = Math.max(0, rz.top), mb = Math.min(h, rz.bottom), mk = "linear-gradient(180deg, transparent " + mt.toFixed(0) + "px, #000 " + (mt + 140).toFixed(0) + "px, #000 " + (mb - 220).toFixed(0) + "px, transparent " + mb.toFixed(0) + "px)"; dusk.style.webkitMaskImage = mk; dusk.style.maskImage = mk;', s)
-    s = rep_once("</head>", ATOM_CSS + "</head>", s)
+    s = rep_once("</head>", ATOM_CSS + LIVE_CSS + "</head>", s)
+    # pas de pastille « Bêta Android · gratuite · places limitées » au-dessus du titre
+    s, n = re.subn(r'\n\s*<span class="pill"><i></i>[^<]*</span>', "", s, count=1)
+    assert n == 1
     # vidéo des carpes : source dès le HTML pour que la lecture auto démarre tout de suite, sans bouton lecture natif
     koi = pages.rel(L["page"], "assets/koi.mp4")
     s = rep_once('<video id="filmVideo" muted loop playsinline autoplay preload="auto"', f'<video id="filmVideo" muted loop playsinline autoplay disablepictureinpicture disableremoteplayback preload="auto" src="{koi}"', s)
@@ -290,7 +323,10 @@ def build_main(lang, L):
     # information RGPD sous l'inscription
     PRIV = {"fr": ("En vous inscrivant, vous acceptez qu’Hectorone utilise votre e-mail uniquement pour vous inviter à la bêta et vous prévenir du lancement. Il est conservé jusqu’à 6 mois après le lancement, puis supprimé. Vous pouvez y accéder, demander sa suppression ou vous désinscrire à tout moment en écrivant à contact@hectorone.fr, et saisir la CNIL en cas de litige.", "Politique de confidentialité"),
             "en": ("By signing up, you agree that Hectorone uses your email only to invite you to the beta and tell you about the launch. It is kept until 6 months after launch, then deleted. You can access it, ask for its deletion or unsubscribe at any time by writing to contact@hectorone.fr, and contact the CNIL (French data protection authority) in case of dispute.", "Privacy policy")}[lang]
-    s = rep_once('<div class="copy-row">', f'<p class="priv-note">{e(PRIV[0])} <a href="https://api.hectorone.fr/privacy">{e(PRIV[1])}</a></p>\n          <div class="copy-row">', s)
+    purl = "https://api.hectorone.fr/privacy" if lang == "fr" else "privacy.html"
+    s = rep_once('<div class="copy-row">', f'<p class="priv-note">{e(PRIV[0])} <a href="{purl}">{e(PRIV[1])}</a></p>\n          <div class="copy-row">', s)
+    if lang == "en":
+        s = s.replace('<a href="https://api.hectorone.fr/privacy">Privacy policy</a>', '<a href="privacy.html">Privacy policy</a>')
     # image de partage à jour (titre hydratation / sport / alimentation), une par langue
     s = s.replace('content="https://www.hylensia.fr/assets/og.jpg"', f'content="https://www.hylensia.fr/assets/og-{lang}.jpg"')
     if 'name="twitter:image"' not in s:
