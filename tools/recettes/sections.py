@@ -502,4 +502,8 @@ ul.grid .g-head:first-child { margin-top: 0; }
 #grid .rc-ph { margin-bottom: 10px; }
 ul.grid .g-head b { color: var(--ink); text-transform: none; }
 .g-head small { text-transform: none; }
+/* Cercles toujours ronds (Chrome Android : une photo en portrait étirait le cadre) */
+.rc-ph { height: auto; min-height: 0; }
+.rc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.w-in img { position: absolute; inset: 0; }
 """

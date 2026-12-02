@@ -34,7 +34,8 @@ def plural(tpl, n):
     one, many = tpl.split("|"); return (one if n == 1 else many).replace("{n}", str(n))
 
 def git_head(rel):
-    return subprocess.run(["git", "-C", str(SITE), "show", f"HEAD:{rel}"], capture_output=True, text=True, check=True).stdout
+    # accueil d’origine (commit ebcc9d4), avant les ajouts du générateur : la reconstruction reste identique
+    return subprocess.run(["git", "-C", str(SITE), "show", f"ebcc9d4:{rel}"], capture_output=True, text=True, check=True).stdout
 
 def sub_once(pattern, repl, s, flags=re.S):
     new, n = re.subn(pattern, lambda m: repl, s, count=1, flags=flags)
@@ -87,7 +88,7 @@ EAU_CSS = """
 .eau-vis .bg { stroke: rgba(61, 214, 208, .14); }
 .eau-vis .fg { stroke: url(#eauGrad); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 2s cubic-bezier(.22, 1, .36, 1) .2s; filter: drop-shadow(0 0 8px rgba(61, 214, 208, .8)); }
 #eau.on .eau-vis .fg { stroke-dasharray: 72 100; }
-.eau-in { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; display: grid; place-content: center; text-align: center; background: rgba(3, 12, 24, .75); box-shadow: inset 0 0 40px rgba(61, 214, 208, .15); }
+.eau-in { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%); -webkit-mask-image: -webkit-radial-gradient(white, black); isolation: isolate; display: grid; place-content: center; text-align: center; background: rgba(3, 12, 24, .75); box-shadow: inset 0 0 40px rgba(61, 214, 208, .15); }
 .eau-in::before, .eau-in::after { content: ""; position: absolute; left: -50%; right: -50%; top: 100%; height: 200%; border-radius: 42%; transition: top 2s cubic-bezier(.22, 1, .36, 1) .2s; }
 .eau-in::before { background: rgba(61, 214, 208, .28); animation: eauSpin 8s linear infinite; }
 .eau-in::after { background: rgba(40, 140, 255, .22); animation: eauSpin 11s linear infinite reverse; }
